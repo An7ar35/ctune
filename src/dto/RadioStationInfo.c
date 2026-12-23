@@ -21,6 +21,7 @@ static void ctune_RadioStationInfo_init( void * rsi ) {
     ( (struct ctune_RadioStationInfo *) rsi )->language               = NULL;
     ( (struct ctune_RadioStationInfo *) rsi )->language_codes         = NULL;
     ( (struct ctune_RadioStationInfo *) rsi )->votes                  = 0;
+    ( (struct ctune_RadioStationInfo *) rsi )->local_votes            = 0;
     ( (struct ctune_RadioStationInfo *) rsi )->last_change_time       = NULL;
     ( (struct ctune_RadioStationInfo *) rsi )->codec                  = NULL;
     ( (struct ctune_RadioStationInfo *) rsi )->bitrate                = 0;
@@ -92,6 +93,7 @@ static void ctune_RadioStationInfo_copy( const void * lhs, void * rhs ) {
     if( from->language_codes )
         dest->language_codes = strdup( from->language_codes );
     dest->votes = from->votes;
+    dest->local_votes = from->local_votes;
     if( from->last_change_time )
         dest->last_change_time = strdup( from->last_change_time );
     if( from->codec )
@@ -296,6 +298,9 @@ static bool ctune_RadioStationInfo_equal( const void * lhs, const void * rhs ) {
         return false;
 
     if( rsi_a->votes != rsi_b->votes )
+        return false;
+
+    if( rsi_a->local_votes != rsi_b->local_votes )
         return false;
 
     if( !ctune_streq( rsi_a->last_change_time, rsi_b->last_change_time ) )
@@ -563,6 +568,7 @@ static void ctune_RadioStationInfo_print( const ctune_RadioStationInfo_t * rsi, 
     fprintf( out, "language ........................: %s\n", rsi->language );
     fprintf( out, "language_codes...................: %s\n", rsi->language_codes );
     fprintf( out, "votes ...........................: %lu\n", rsi->votes );
+    fprintf( out, "local_votes .....................: %lu\n", rsi->local_votes );
     fprintf( out, "last_change_time ................: %s\n", rsi->last_change_time );
     fprintf( out, "last_change_time (ISO-8601) .....: %s\n", rsi->iso8601.last_change_time );
     fprintf( out, "codec ...........................: %s\n", rsi->codec );
@@ -754,6 +760,16 @@ static int ctune_RadioStationInfo_compare_by_votes( const void * lhs, const void
 
 static int ctune_RadioStationInfo_compare_by_votes_r( const void * lhs, const void * rhs ) {
     return ctune_inverseComparison( ctune_RadioStationInfo_compare_by_votes( lhs, rhs ) );
+}
+
+static int ctune_RadioStationInfo_compare_by_local_votes( const void * lhs, const void * rhs ) {
+    const ctune_RadioStationInfo_t * a = (ctune_RadioStationInfo_t *) lhs;
+    const ctune_RadioStationInfo_t * b = (ctune_RadioStationInfo_t *) rhs;
+    return ( a->local_votes > b->local_votes ? +1 : ( a->local_votes < b->local_votes ? -1 : 0 ) );
+}
+
+static int ctune_RadioStationInfo_compare_by_local_votes_r( const void * lhs, const void * rhs ) {
+    return ctune_inverseComparison( ctune_RadioStationInfo_compare_by_local_votes( lhs, rhs ) );
 }
 
 static int ctune_RadioStationInfo_compare_by_click_count( const void * lhs, const void * rhs ) {
@@ -1072,8 +1088,13 @@ static void ctune_RadioStationInfo_set_languageCodes( ctune_RadioStationInfo_t *
 
 static void ctune_RadioStationInfo_set_votes( ctune_RadioStationInfo_t * rsi, ulong votes ) {
     if( rsi != NULL ) {
-
         rsi->votes = votes;
+    }
+}
+
+static void ctune_RadioStationInfo_set_local_votes( ctune_RadioStationInfo_t * rsi, ulong local_votes ) {
+    if( rsi != NULL ) {
+        rsi->local_votes = local_votes;
     }
 }
 
@@ -1299,6 +1320,12 @@ static ulong ctune_RadioStationInfo_get_votes( const ctune_RadioStationInfo_t * 
     return rsi->votes;
 }
 
+static ulong ctune_RadioStationInfo_get_local_votes( const ctune_RadioStationInfo_t * rsi ) {
+    if( rsi == NULL )
+        return 0;
+    return rsi->local_votes;
+}
+
 static const char * ctune_RadioStationInfo_get_lastChangeTS( const ctune_RadioStationInfo_t * rsi ) {
     if( rsi == NULL )
         return NULL;
@@ -1520,6 +1547,9 @@ inline static ctune_Field_t ctune_RadioStationInfo_getField( ctune_RadioStationI
     } else if( strcmp( api_name, "votes" ) == 0 ) {
         return (ctune_Field_t){ ._field = &rsi->votes, ._type = CTUNE_FIELD_UNSIGNED_LONG };
 
+    } else if( strcmp( api_name, "local_votes" ) == 0 ) {
+        return (ctune_Field_t){ ._field = &rsi->local_votes, ._type = CTUNE_FIELD_UNSIGNED_LONG };
+
     } else if( strcmp( api_name, "ssl_error" ) == 0 ) {
         return (ctune_Field_t){ ._field = &rsi->ssl_error, ._type = CTUNE_FIELD_SIGNED_LONG };
 
@@ -1586,6 +1616,7 @@ const struct ctune_RadioStationInfo_Namespace ctune_RadioStationInfo = {
         .language              = &ctune_RadioStationInfo_set_language,
         .languageCodes         = &ctune_RadioStationInfo_set_languageCodes,
         .votes                 = &ctune_RadioStationInfo_set_votes,
+        .local_votes           = &ctune_RadioStationInfo_set_local_votes,
         .lastChangeTS          = &ctune_RadioStationInfo_set_lastChangeTS,
         .codec                 = &ctune_RadioStationInfo_set_codec,
         .bitrate               = &ctune_RadioStationInfo_set_bitrate,
@@ -1624,6 +1655,7 @@ const struct ctune_RadioStationInfo_Namespace ctune_RadioStationInfo = {
         .language              = &ctune_RadioStationInfo_get_language,
         .languageCodes         = &ctune_RadioStationInfo_get_languageCodes,
         .votes                 = &ctune_RadioStationInfo_get_votes,
+        .local_votes           = &ctune_RadioStationInfo_get_local_votes,
         .lastChangeTS          = &ctune_RadioStationInfo_get_lastChangeTS,
         .codec                 = &ctune_RadioStationInfo_get_codec,
         .bitrate               = &ctune_RadioStationInfo_get_bitrate,

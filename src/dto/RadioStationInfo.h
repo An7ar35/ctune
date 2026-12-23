@@ -36,6 +36,7 @@ typedef struct ctune_RadioStationInfo {
     char * language;
     char * language_codes; //https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes
     ulong  votes;
+    ulong  local_votes;
     char * last_change_time; //FIXME depreciated (replaced by iso8601 timestamps)
     char * codec;
     ulong  bitrate;
@@ -251,6 +252,7 @@ extern const struct ctune_RadioStationInfo_Namespace {
         void (* language)( ctune_RadioStationInfo_t * rsi, char * str_ptr );
         void (* languageCodes)( ctune_RadioStationInfo_t * rsi, char * str_ptr );
         void (* votes)( ctune_RadioStationInfo_t * rsi, ulong votes );
+        void (* local_votes)( ctune_RadioStationInfo_t * rsi, ulong local_votes );
         void (* lastChangeTS)( ctune_RadioStationInfo_t * rsi, char * str_ptr );
         void (* codec)( ctune_RadioStationInfo_t * rsi, char * str_ptr );
         void (* bitrate)( ctune_RadioStationInfo_t * rsi, ulong bitrate );
@@ -292,6 +294,7 @@ extern const struct ctune_RadioStationInfo_Namespace {
         const char * (* language)( const ctune_RadioStationInfo_t * rsi );
         const char * (* languageCodes)( const ctune_RadioStationInfo_t * rsi );
         ulong (* votes)( const ctune_RadioStationInfo_t * rsi );
+        ulong (* local_votes)( const ctune_RadioStationInfo_t * rsi );
         const char * (* lastChangeTS)( const ctune_RadioStationInfo_t * rsi );
         const char * (* codec)( const ctune_RadioStationInfo_t * rsi );
         ulong (* bitrate)( const ctune_RadioStationInfo_t * rsi );
