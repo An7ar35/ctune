@@ -44,7 +44,7 @@ static void ctune_CategoryItem_print( FILE * out, const struct ctune_CategoryIte
 
 /**
  * Gets a field by its name string
- * @param rsi CategoryItem object
+ * @param cat_item CategoryItem object
  * @param api_name Name string
  * @return Field
  */
@@ -62,6 +62,9 @@ inline static ctune_Field_t ctune_ServerStats_getField( struct ctune_CategoryIte
         return (ctune_Field_t){ ._field = &cat_item->data, ._type = CTUNE_FIELD_CHAR_PTR };
 
     } else if( strcmp( api_name, "iso_3166_1" ) == 0 ) {
+        return (ctune_Field_t){ ._field = &cat_item->data, ._type = CTUNE_FIELD_CHAR_PTR };
+
+    } else if( strcmp( api_name, "iso_3166_2" ) == 0 || strcmp( api_name, "countrycode" ) == 0 ) {
         return (ctune_Field_t){ ._field = &cat_item->data, ._type = CTUNE_FIELD_CHAR_PTR };
 
     } else {
