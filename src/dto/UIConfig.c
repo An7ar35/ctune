@@ -1,6 +1,7 @@
 #include "UIConfig.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 /**
  * Initialise fields in the struct
@@ -43,6 +44,7 @@ static bool ctune_UIConfig_copy( const ctune_UIConfig_t * from, ctune_UIConfig_t
         return false;
     }
 
+    memcpy( to->language, from->language, sizeof( to->language ) );
     to->mouse.enabled         = from->mouse.enabled;
     to->mouse.interval_preset = from->mouse.interval_preset;
     to->unicode_icons         = from->unicode_icons;

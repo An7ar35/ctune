@@ -5,14 +5,13 @@
 
 #include "../enum/TextID.h"
 
-/**
- * Language string access for UI display
- *
- * Note: the implementation could be modified to load language-specific
- * strings for the various UI element at some point in the future.
- * Perhaps for a future release if I can be bothered..? /EAD
- */
+/* The catalogue stays alive until all windows have released their labels. */
 extern const struct ctune_UI_Language_Instance {
+    void (* init)( const char * directory, const char * selected );
+    void (* free)( void );
+    size_t (* count)( void );
+    const char * (* name)( size_t index );
+
     /**
      * Gets the string for a piece of display text
      * @param text_id Text ID enum

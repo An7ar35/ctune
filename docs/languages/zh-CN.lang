@@ -1,0 +1,209 @@
+# 简体中文 · UTF-8
+# Keep the original units, directory URL and field markers.
+
+# 窗口与标签页
+Favourites=收藏
+Search=搜索
+Browser=浏览
+[ Help ]=[ 帮助 ]
+[ Help::Favourites ]=[ 帮助 · 收藏 ]
+[ Help::Search ]=[ 帮助 · 搜索 ]
+[ Help::Browse ]=[ 帮助 · 浏览 ]
+[ Help::Radio Station Info ]=[ 帮助 · 电台详情 ]
+[ Help::Search for Station(s) ]=[ 帮助 · 搜索电台 ]
+[ Help::Options ]=[ 帮助 · 选项 ]
+[ Help::Set output path ]=[ 帮助 · 设置输出路径 ]
+[ Queued Radio Station ]=[ 待播电台 ]
+[ Selected Radio Station ]=[ 已选电台 ]
+[ Search for Station(s) ]=[ 搜索电台 ]
+[ Add/Edit local station ]=[ 添加或编辑本地电台 ]
+[ Options ]=[ 选项 ]
+[ Set output directory ]=[ 设置输出目录 ]
+
+# 电台详情和搜索条件
+Name=名称
+Change UUID=变更记录 UUID
+Station UUID=电台 UUID
+URL=网址
+Resolved URL=解析后的网址
+Homepage URL=主页网址
+Favicon URL=图标网址
+Tag(s)=标签
+Country=国家或地区
+State=州或省
+Language=语言
+Language codes=语言代码
+Votes=票数
+Last changed=上次修改时间
+Codec=编码格式
+Bitrate=码率
+Bitrate range=码率范围
+to=至
+HTTP Live Streaming=HTTP 直播（HLS）
+Last check OK=上次检查通过
+Last checked=上次检查时间
+Last OK checked=上次检查通过时间
+Last checked (local)=上次本地检查时间
+Click=最近点击时间
+Click count=点击次数
+Click trend=点击趋势
+Country code=国家或地区代码
+Order by=排序方式
+Reverse order=倒序
+Exact match=精确匹配
+Geo (x,y)=坐标 (x,y)
+Geo distance=地理距离
+Source=来源
+Path=路径
+
+# 显示与音频选项
+Set row size (1x)=单行显示
+Set row size (2x)=双行显示
+Disable mouse=禁用鼠标
+Enable mouse=启用鼠标
+Use ASCII icons=使用 ASCII 图标
+Use Unicode icons=使用 Unicode 图标
+Toggle theming OFF=关闭主题配色
+Toggle theming ON=启用主题配色
+Use custom colours=使用自定义配色
+Use preset colours=使用预设配色
+Edit recording path=编辑录音路径
+
+# 来源和排序条件
+local=本地
+SSL error=SSL 错误
+Hide broken=隐藏失效电台
+Result limit=结果数量上限
+None=无
+Homepage=主页
+Favicon=网站图标
+Last check time=上次检查时间
+Click timestamp=点击时间
+Random=随机
+Station count=电台数量
+Timestamp change=修改时间
+
+# 浏览分类
+Countries=国家或地区
+Country codes=国家或地区代码
+Codecs=编码格式
+States=州或省
+Languages=语言
+Tags=标签
+Most clicked=点击最多
+Recently clicked=最近点击
+Recently added/modified=最近添加或修改
+
+# 设置与菜单
+Configuration=设置
+Sort stations=电台排序
+Name (desc)=名称（降序）
+Tags (desc)=标签（降序）
+Country (desc)=国家或地区（降序）
+Country Code=国家或地区代码
+Country Code (desc)=国家或地区代码（降序）
+State (desc)=州或省（降序）
+Language (desc)=语言（降序）
+Codec (desc)=编码格式（降序）
+Bitrate (desc)=码率（降序）
+Source (desc)=来源（降序）
+New station=添加电台
+Edit selected=编辑所选电台
+Remove selected=移除所选电台
+Sync all=全部同步
+Sync selected=同步所选电台
+Options=选项
+UI Theme=界面主题
+Stream timeout=音频流超时
+Mouse=鼠标
+Click interval=点击间隔
+Plugins=插件
+Players=播放器
+Sound Servers=音频服务
+Recording=录音
+
+# 按钮和状态
+Yes=是
+No=否
+OK=确定
+default=默认
+custom=自定义
+[ Cancel ]=[ 取消 ]
+[ Submit ]=[ 提交 ]
+[  Save  ]=[ 保存 ]
+[ Auto-detect/Test ]=[ 自动检测或测试 ]
+ERROR=错误
+
+# 搜索、播放与同步
+Get more results=加载更多结果
+No more results=没有更多结果
+Play=播放
+Fav & Play=收藏并播放
+Station not editable=无法编辑此电台
+Station synchronised with remote.=已与远程电台同步。
+Failed station synchronisation: see log=电台同步失败，请查看日志。
+Failed station synchronisation: remote station does not exist (deleted?)=同步失败，远程电台不存在，可能已被删除。
+Failed station synchronisation: local stations are not sync-able=同步失败，本地电台不支持同步。
+
+# 帮助与导航
+Help=帮助
+Show/Hide contextual help=显示或隐藏当前界面的帮助
+Go back=返回
+Escape command line environment=退出命令行模式
+Select first item in list=选择列表第一项
+Select last item in list=选择列表最后一项
+Select next item=选择下一项
+Select previous item=选择上一项
+Select next item 1 page away=向下翻一页
+Select previous item 1 page away=向上翻一页
+Go back to parent menu=返回上级菜单
+Open sub-menu/trigger action=打开子菜单或执行操作
+Scroll back to the top left position=滚动到左上角
+Scroll left=向左滚动
+Scroll right=向右滚动
+Scroll up=向上滚动
+Scroll down=向下滚动
+Shift focus right=向右移动焦点
+Shift focus left=向左移动焦点
+Close dialog=关闭对话框
+
+# 表单操作
+Go to first field in form=跳到表单第一项
+Go to last field in form=跳到表单最后一项
+Go to the previous field in form=跳到上一项
+Go to the next field in form=跳到下一项
+Next field/Press button=跳到下一项或按下按钮
+Move cursor to the beginning of the field=将光标移到字段开头
+Move cursor to the end of the field=将光标移到字段末尾
+Toggle field=切换选项
+Toggle field/Press button=切换选项或按下按钮
+Clear current field=清空当前字段
+Clear all fields=清空所有字段
+Close form=关闭表单
+Submit form=提交表单
+
+# 电台和播放快捷键
+Navigate to the 'Favourites' tab=切换到“收藏”页
+Navigate to the 'Search' tab=切换到“搜索”页
+Navigate to the 'Browser' tab=切换到“浏览”页
+Open up the radio station search form=打开电台搜索表单
+Create a new locally stored station=新建本地电台
+Edit a locally stored station=编辑本地电台
+Show detailed information on the queued radio station=查看待播电台详情
+Show detailed information for selected radio station=查看所选电台详情
+Opens the option menu=打开选项菜单
+Start playback of selected station=播放所选电台
+Resume playback of queued station=继续播放待播电台
+Start/Stop recording of playing stream.=开始或停止录制当前音频流
+Stop playback=停止播放
+Increases volume by +5=音量增加 5
+Decreases volume by -5=音量降低 5
+Toggle "favourite" state=收藏或取消收藏
+Access ctune command line (press ESC to leave)=进入 ctune 命令行（按 ESC 退出）
+Quit=退出
+
+# 确认提示与语言选择
+Remove station from favourites? [y/N]=从收藏中移除此电台？[y/N]
+Quit ctune? [q/y/N]=退出 ctune？[q/y/N]
+No station queued, please select a station first.=请先选择要播放的电台。
+Language (restart)=语言（重启生效）

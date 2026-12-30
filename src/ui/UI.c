@@ -1,4 +1,5 @@
 #include "UI.h"
+#include "../fs/XDG.h"
 
 #ifdef NO_NCURSESW
     #include <panel.h>
@@ -1257,6 +1258,11 @@ static void ctune_UI_runKeyInterfaceLoop() {
 static bool ctune_UI_setup( bool show_cursor ) {
     CTUNE_LOG( CTUNE_LOG_MSG, "[ctune_UI_setup( %i )] Initialising the UI.", show_cursor );
 
+    String_t directory = String.init();
+    ctune_XDG.resolveCfgFilePath( "languages", &directory );
+    ctune_UI_Language.init( directory._raw, ctune_Controller.cfg.getUIConfig()->language );
+    String.free( &directory );
+
     ui.old_cursor = curs_set( 0 );
 
     if( !ctune_UI_KeyBinding.init() ) {
@@ -1516,6 +1522,7 @@ static void ctune_UI_teardown() {
         ui.init_stages[CTUNE_UI_INITSTAGE_EVENTQUEUE] = false;
     }
 
+    ctune_UI_Language.free();
     delwin( stdscr );
     endwin();
     curs_set( ui.old_cursor );

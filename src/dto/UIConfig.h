@@ -9,7 +9,10 @@
 #include "../enum/StationSrc.h"
 #include "../datastructure/String.h"
 
+#define CTUNE_LANGUAGE_CAPACITY 64
+
 typedef struct {
+    char language[CTUNE_LANGUAGE_CAPACITY];
     bool unicode_icons;
 
     struct {

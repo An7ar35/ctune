@@ -55,3 +55,27 @@ Available theme preset values: "`default`", "`hackerman`", "`red-zone`", "`deep-
 (*) `StreamTimeout` fully works with the `ffmpeg` player currently and only stream testing with `vlc` (LibVLC doesn't have a call to set a custom value on the player).
 
 **Note:** The VLC plugin is more of a fallback in the event that ffmpeg is an unviable option.
+
+### UI language
+
+English is built in. To try the [Simplified Chinese catalogue](../languages/zh-CN.lang),
+copy it to the directory next to `ctune.cfg` as follows, from the source tree.
+
+```sh
+dir="${XDG_CONFIG_HOME:-$HOME/.config}/ctune/languages"
+mkdir -p "$dir"
+cp docs/languages/zh-CN.lang "$dir/"
+```
+
+Start ctune and choose **Options → Configuration → Language (restart) → zh-CN**.
+Quit normally to save the selection and reopen ctune. Alternatively, set
+`UI::Language=zh-CN` in the configuration while ctune is closed. Use `en`
+to restore English. The submenu appears only if a catalogue is installed.
+
+To add a language, create a UTF-8 file named after its language code
+(1–63 ASCII letters, digits, hyphens or underscores, followed by `.lang`).
+Use the exact English label as the key, including spaces and brackets.
+For example, `Search=Buscar` changes every occurrence of that label.
+Lines beginning with # are comments. Missing entries keep their English
+text. Empty translations and values containing percent signs, tabs or
+escape characters are ignored. Translations do not change keyboard shortcuts.
