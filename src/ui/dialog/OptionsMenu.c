@@ -1,4 +1,5 @@
 #include "OptionsMenu.h"
+#include "../definitions/Language.h"
 
 #include "../../dto/PluginInfo.h"
 #include "../definitions/KeyBinding.h"
@@ -147,6 +148,34 @@ bool ctune_UI_Dialog_OptionsMenu_calculateMenuDisplayProperties( ctune_UI_Option
     borders->pos_x = ( content->pos_x - margins->left - border_l );
 
     return true;
+}
+
+static bool selectLanguage( ctune_UI_SlideMenu_Item_t * item ) {
+    ctune_UI_OptionsMenu_t * om = item->data;
+    ctune_UIConfig_t * cfg = om->cb.getUIConfig();
+    if( !cfg || strlen( item->text._raw ) >= sizeof( cfg->language ) )
+        return false;
+    strcpy( cfg->language, item->text._raw );
+    ctune_UI_OptionsMenu.close( om );
+    return true;
+}
+
+static bool populateLanguageMenu( ctune_UI_OptionsMenu_t * om, ctune_UI_SlideMenu_Item_t * root ) {
+    if( !ctune_UI_SlideMenu.createMenu( &root->sub_menu, root->parent_menu, root->index ) )
+        return false;
+
+    const char * back = om->cb.getDisplayText( CTUNE_UI_TEXT_MENU_CONFIGURATION );
+    if( !ctune_UI_SlideMenu.createMenuItem( root->sub_menu, CTUNE_UI_SLIDEMENU_PARENT, back, NULL, NULL ) )
+        return false;
+
+    size_t width = ctune_max_ul( strlen( back ), om->cache.slide_menu_property.cols );
+    for( size_t i = 0; i < ctune_UI_Language.count(); ++i ) {
+        const char * name = ctune_UI_Language.name( i );
+        if( !ctune_UI_SlideMenu.createMenuItem( root->sub_menu, CTUNE_UI_SLIDEMENU_LEAF, name, om, selectLanguage ) )
+            return false;
+        width = ctune_max_ul( width, strlen( name ) );
+    }
+    return ctune_utoi( width, &om->cache.slide_menu_property.cols );
 }
 
 /**
@@ -884,6 +913,16 @@ static bool ctune_UI_Dialog_OptionsMenu_populateConfigMenu( ctune_UI_OptionsMenu
             error_state = true;
             goto end;
         }
+    }
+
+    if( om->cb.getUIConfig && ctune_UI_Language.count() > 1 ) {
+        const char * label = om->cb.getDisplayText( CTUNE_UI_TEXT_MENU_LANGUAGE );
+        ctune_UI_SlideMenu_Item_t * item = ctune_UI_SlideMenu.createMenuItem(
+                root->sub_menu, CTUNE_UI_SLIDEMENU_MENU, label, NULL, NULL );
+        if( !item || !populateLanguageMenu( om, item ) )
+            return false;
+        max_text_width = ctune_max_ul( max_text_width, strlen( label ) );
+        max_text_width = ctune_max_ul( max_text_width, om->cache.slide_menu_property.cols );
     }
 
     if( om->cb.getUIConfig != NULL && om->cb.setUIPreset != NULL ) { //UI themes menu

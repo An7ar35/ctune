@@ -1,5 +1,12 @@
 #include "Language.h"
 
+#include <dirent.h>
+#include <stdio.h>
+#include <limits.h>
+#include "../../dto/UIConfig.h"
+#include <stdlib.h>
+#include <sys/stat.h>
+
 #include "project_version.h"
 #include "logger/src/Logger.h"
 
@@ -220,8 +227,89 @@ static const char * field_str[CTUNE_UI_TEXT_ENUM_COUNT] = {
     [CTUNE_UI_TEXT_MSG_CONFIRM_UNFAV                ] = "Remove station from favourites? [y/N]",
     [CTUNE_UI_TEXT_MSG_CONFIRM_QUIT                 ] = "Quit ctune? [q/y/N]",
     [CTUNE_UI_TEXT_MSG_EMPTY_QUEUE                  ] = "No station queued, please select a station first.",
+    [CTUNE_UI_TEXT_MENU_LANGUAGE                    ] = "Language (restart)",
     [CTUNE_UI_TEXT_BLANK                            ] = "",
 };
+
+static char * translated[CTUNE_UI_TEXT_ENUM_COUNT];
+static char ** languages;
+static size_t count;
+
+static size_t languageCount( void ) { return count + 1; }
+
+static const char * languageName( size_t index ) {
+    return index == 0 ? "en" : ( index <= count ? languages[index - 1] : NULL );
+}
+
+static void freeCatalogue( void ) {
+    for( size_t i = 0; i < CTUNE_UI_TEXT_ENUM_COUNT; ++i ) {
+        free( translated[i] );
+        translated[i] = NULL;
+    }
+    while( count )
+        free( languages[--count] );
+    free( languages );
+    languages = NULL;
+}
+
+static void readCatalogue( FILE * file ) {
+    char * line = NULL;
+    size_t capacity = 0;
+    while( getline( &line, &capacity, file ) >= 0 ) {
+        line[strcspn( line, "\r\n" )] = '\0';
+        char * value = strchr( line, '=' );
+        if( !value || line[0] == '#' || value == line )
+            continue;
+        *value++ = '\0';
+        if( !*value || strchr( value, '%' ) || strpbrk( value, "\t\033" ) )
+            continue;
+        for( size_t i = 0; i < CTUNE_UI_TEXT_ENUM_COUNT; ++i ) {
+            if( field_str[i] && strcmp( field_str[i], line ) == 0 ) {
+                free( translated[i] );
+                translated[i] = strdup( value );
+            }
+        }
+    }
+    free( line );
+}
+
+static void addCatalogue( const char * directory, const char * name, const char * selected ) {
+    size_t len = strspn( name, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_" );
+    if( !len || len >= CTUNE_LANGUAGE_CAPACITY || strcmp( name + len, ".lang" ) || !strcmp( name, "en.lang" ) )
+        return;
+
+    char path[PATH_MAX];
+    struct stat st;
+    int size = snprintf( path, sizeof( path ), "%s/%s", directory, name );
+    if( size <= 0 || (size_t)size >= sizeof( path ) || lstat( path, &st ) || !S_ISREG( st.st_mode ) )
+        return;
+
+    char * code = strndup( name, len );
+    if( !code )
+        return;
+    languages[count++] = code;
+    if( selected && strcmp( selected, code ) == 0 ) {
+        FILE * file = fopen( path, "r" );
+        if( file ) {
+            readCatalogue( file );
+            fclose( file );
+        }
+    }
+}
+
+static void initCatalogue( const char * directory, const char * selected ) {
+    freeCatalogue();
+    struct dirent ** entries = NULL;
+    int n = directory ? scandir( directory, &entries, NULL, alphasort ) : -1;
+    if( n > 0 )
+        languages = calloc( n, sizeof( *languages ) );
+    for( int i = 0; i < n; ++i ) {
+        if( languages )
+            addCatalogue( directory, entries[i]->d_name, selected );
+        free( entries[i] );
+    }
+    free( entries );
+}
 
 /**
  * Gets the string for a piece of display text
@@ -234,10 +322,14 @@ static const char * ctune_UI_Language_text( ctune_UI_TextID_e text_id ) {
         return "## NO ASSOCIATED TEXT ##";
     }
 
-    return field_str[text_id];
+    return translated[text_id] ? translated[text_id] : field_str[text_id];
 }
 
 
 const struct ctune_UI_Language_Instance ctune_UI_Language = {
+    .init = initCatalogue,
+    .free = freeCatalogue,
+    .count = languageCount,
+    .name = languageName,
     .text = &ctune_UI_Language_text,
 };

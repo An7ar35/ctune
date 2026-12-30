@@ -24,6 +24,7 @@
 #define CFG_KEY_STREAM_TIMEOUT                  "IO::StreamTimeout"
 #define CFG_KEY_NETWORK_TIMEOUT                 "IO::NetworkTimeout"
 #define CFG_KEY_RECORDING_PATH                  "IO::Recording::Path"
+#define CFG_KEY_UI_LANGUAGE                     "UI::Language"
 #define CFG_KEY_UI_MOUSE                        "UI::Mouse"
 #define CFG_KEY_UI_MOUSE_INTERVAL_PRESET        "UI::Mouse::IntervalPreset"
 #define CFG_KEY_UI_UNICODE_ICONS                "UI::UnicodeIcons"
@@ -404,6 +405,12 @@ static bool ctune_Settings_loadCfg() {
                     ctune_UIConfig.mouse.setResolutionPreset( &config.ui, preset );
                 }
 
+            } else if( strcmp( CFG_KEY_UI_LANGUAGE, key._raw ) == 0 ) {
+                error = String.empty( &val ) || strlen( val._raw ) >= sizeof( config.ui.language );
+                if( !error ) {
+                    strcpy( config.ui.language, val._raw );
+                }
+
             } else if( strcmp( CFG_KEY_UI_UNICODE_ICONS, key._raw ) == 0 ) { //bool
                 error = !ctune_Parser_KVPairs.validateBoolean( &val, &config.ui.unicode_icons );
 
@@ -567,14 +574,14 @@ static bool ctune_Settings_writeCfg() {
         goto end;
     }
 
-    int ret[33];
+    int ret[35];
 
     ret[ 0] = fprintf( file, "%s=%s\n", CFG_KEY_LAST_STATION_PLAYED_UUID, String.empty( &config.last_station.uuid ) ? "" : config.last_station.uuid._raw ) ;
     ret[ 1] = fprintf( file, "%s=%i\n", CFG_KEY_LAST_STATION_PLAYED_SRC, config.last_station.src );
     ret[ 2] = fprintf( file, "%s=%d\n", CFG_KEY_RESUME_VOL, config.resume_volume );
     ret[ 3] = fprintf( file, "%s=%s\n", CFG_KEY_INPUT_LIB, ( String.empty( &config.io_libs.player.name ) ? "" : config.io_libs.player.name._raw ) );
     ret[ 4] = fprintf( file, "%s=%s\n", CFG_KEY_OUTPUT_LIB, ( String.empty( &config.io_libs.sound_server.name ) ? "" : config.io_libs.sound_server.name._raw ) );
-    ret[ 4] = fprintf( file, "%s=%s\n", CFG_KEY_RECORD_LIB, ( String.empty( &config.io_libs.recorder.name ) ? "" : config.io_libs.recorder.name._raw ) );
+    ret[34] = fprintf( file, "%s=%s\n", CFG_KEY_RECORD_LIB, ( String.empty( &config.io_libs.recorder.name ) ? "" : config.io_libs.recorder.name._raw ) );
     ret[ 5] = fprintf( file, "%s=%s\n", CFG_KEY_OVERWRITE_PLAYLOG, ( config.play_log_overwrite ? "true" : "false" ) );
     ret[ 6] = fprintf( file, "%s=%d\n", CFG_KEY_STREAM_TIMEOUT, config.timeout_stream_val );
     ret[ 7] = fprintf( file, "%s=%d\n", CFG_KEY_NETWORK_TIMEOUT, config.timeout_network_val );
@@ -609,7 +616,9 @@ static bool ctune_Settings_writeCfg() {
     ret[31] = fprintf( file, "%s=%s\n", CFG_KEY_UI_THEME_BUTTON_INVALID, ctune_ColourTheme.str( config.ui.theme.custom_pallet.button.invalid_fg, true ) );
     ret[32] = fprintf( file, "%s=%s\n", CFG_KEY_UI_THEME_BUTTON_VALIDATED, ctune_ColourTheme.str( config.ui.theme.custom_pallet.button.validated_fg, true ) );
 
-    for( size_t item_no = 0; item_no < 16; ++item_no ) {
+    ret[33] = fprintf( file, "%s=%s\n", CFG_KEY_UI_LANGUAGE, config.ui.language[0] ? config.ui.language : "en" );
+
+    for( size_t item_no = 0; item_no < sizeof( ret ) / sizeof( ret[0] ); ++item_no ) {
         if( ret[item_no] < 0 ) {
             CTUNE_LOG( CTUNE_LOG_ERROR, "[ctune_Settings_writeCfg()] Error writing to configuration file (\"%s\"): item #%lu", file_path._raw, item_no );
             error_state = true;
