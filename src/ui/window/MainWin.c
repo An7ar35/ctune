@@ -126,15 +126,6 @@ static void ctune_UI_MainWin_printTabMenu( ctune_UI_MainWin_t * main, ctune_UI_P
     mvwprintw( main->panel_windows[curr_panel], 0, (col++), "|" );
 
     for( size_t i = 0; i < 3; ++i ) {
-        const size_t width = strlen( tabs[i].title ) + 2;
-
-        *tabs[i].selector_properties = (WindowProperty_t) {
-            .rows  = 1,
-            .cols  = (int) width,
-            .pos_y = main->size.tab_border.pos_y,
-            .pos_x = main->size.tab_border.pos_x + col,
-        };
-
         if( curr_panel == tabs[i].id ) {
             wattron( main->panel_windows[curr_panel], ctune_UI_Theme.color( CTUNE_UI_ITEM_TAB_CURR ) );
             mvwprintw( main->panel_windows[curr_panel], row, col, " %s ", tabs[i].title );
@@ -143,7 +134,17 @@ static void ctune_UI_MainWin_printTabMenu( ctune_UI_MainWin_t * main, ctune_UI_P
             mvwprintw( main->panel_windows[curr_panel], row, col, " %s ", tabs[i].title );
         }
 
-        col += ( (int) width );
+        /* ncurses counts screen columns, whereas strlen counts UTF-8 bytes. */
+        int end = getcurx( main->panel_windows[curr_panel] );
+        if( getcury( main->panel_windows[curr_panel] ) != row || end <= col )
+            break;
+        *tabs[i].selector_properties = (WindowProperty_t) {
+            .rows  = 1,
+            .cols  = end - col,
+            .pos_y = main->size.tab_border.pos_y,
+            .pos_x = main->size.tab_border.pos_x + col,
+        };
+        col = end;
 
         mvwprintw( main->panel_windows[curr_panel], row, (col++), "|" );
 

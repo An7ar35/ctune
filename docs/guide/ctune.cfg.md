@@ -58,7 +58,7 @@ Available theme preset values: "`default`", "`hackerman`", "`red-zone`", "`deep-
 
 ### UI language
 
-English is built in. To try the [partial Simplified Chinese catalogue](../languages/zh-CN.lang),
+English is built in. To try the [Simplified Chinese catalogue](../languages/zh-CN.lang),
 copy it to the directory next to `ctune.cfg` as follows, from the source tree.
 
 ```sh
